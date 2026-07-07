@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<title>இஸ்லாமிக் எங்கேஜ்மென்ட் இன்விடேஷன்</title>
+<style>
+  body { font-family: 'Arial', sans-serif; text-align: center; background-color: #f4f4f4; color: #333; }
+  .container { max-width: 600px; margin: 50px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+  h1 { color: #0056b3; }
+  .scratchpad { width: 300px; height: 100px; background: #ddd; margin: 20px auto; position: relative; }
+  canvas { position: absolute; top: 0; left: 0; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>எங்கேஜ்மென்ட் இன்விடேஷன்</h1>
+  <p>சஜ்னா மற்றும் சல்மான்</p>
+  <img src="path/to/animation_image.png" alt="மணமக்கள்" style="width: 200px; height: auto;">
+  
+  <p>தேதியை அறிய கீழே ஸ்கிராட்ச் செய்யவும்:</p>
+  <div class="scratchpad" id="scratchpad">
+    <canvas id="canvas" width="300" height="100"></canvas>
+    <div style="line-height: 100px; font-size: 24px; font-weight: bold;">ஜூலை 12, 2026</div>
+  </div>
+  
+  <p>நேரம்: மதியம் 1:00 மணி</p>
+  <p>இடம்: எஸ்.எம்.எஸ் மஹால், திருப்பூர்</p>
+</div>
+
+<script>
+  var canvas = document.getElementById('canvas');
+  var ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#999';
+  ctx.fillRect(0, 0, 300, 100);
+
+  var isDrawing = false;
+  canvas.addEventListener('mousedown', function(e){ isDrawing = true; });
+  canvas.addEventListener('mouseup', function(e){ isDrawing = false; });
+  canvas.addEventListener('mousemove', function(e){
+    if (!isDrawing) return;
+    var rect = canvas.getBoundingClientRect();
+    var x = e.clientX - rect.left;
+    var y = e.clientY - rect.top;
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, 20, 0, Math.PI * 2, false);
+    ctx.fill();
+  });
+</script>
+
+</body>
+</html>
